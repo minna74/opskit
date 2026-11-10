@@ -1,0 +1,15 @@
+[Unit]
+Description=Opskit API (Flask + gunicorn)
+After=network.target
+
+[Service]
+User=opskit
+Group=opskit
+WorkingDirectory=/opt/opskit/app
+EnvironmentFile=/opt/opskit/.env
+ExecStart=/opt/opskit/venv/bin/gunicorn --chdir /opt/opskit/app --bind 127.0.0.1:${OPSKIT_PORT} app:app 
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
